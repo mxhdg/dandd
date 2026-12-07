@@ -34,8 +34,8 @@ change lives in `../codex_roadmap.md`.
   the middle, personality on the right) in 9pt print, with half-inch margins.
   This replaces the two-column flow, and Armor Class, Initiative, Speed and
   Hit Points no longer lead the PDF; they sit in the middle column as on screen.
-  The Conditions box and the Damage Taken and Healing Received fields are not
-  printed (the official sheet has none). Features & Traits still sits below the
+  The Damage Taken and Healing Received fields are not printed (the official
+  sheet has none), and the Conditions box prints only when one is active. Features & Traits still sits below the
   columns so a long list runs onto page 2, and an extremely long Equipment list
   moves to page 2 as a whole box.
 - In print and the PDF, an attack's Notes appear on their own line under the
