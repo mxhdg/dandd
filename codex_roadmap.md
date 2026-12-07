@@ -437,12 +437,12 @@ the monster viewer does not.
     but like the party overview, the payoff scales with party size.
 41. **DONE (1.6.0). Rethink the three-column layout.** Shipped differently: the
     official-style three columns stay and the four personality boxes became a
-    fixed size (250 characters, `PERSONALITY_MAX` in `character_schema.py`) with a
+    fixed size in print and the PDF (on screen they grow, since a fixed height clipped text on the maintainer's browser; 250 characters, `PERSONALITY_MAX` in `character_schema.py`) with a
     screen-only over-limit notice and a limit in `scripts/character.py`; the user
     trims their own character files. The PDF and Ctrl+P output also moved from a
     two-column flow to the official sheet's three-column page 1 (9pt, half-inch
-    margins, no Conditions box). rc2 follow-ups, not started: check Ctrl+P in Chromium on long sheets, and
-    print Conditions only when one is active (print omits the box today). Still to do: Features & Traits sits below the
+    margins, no Conditions box). rc2 follow-up, not started: check Ctrl+P in Chromium on long sheets.
+    Conditions print only when one is active (done). Still to do: Features & Traits sits below the
     columns, not in column 3 as on the official sheet, because a grid cell can't
     split across pages for long lists. The original idea follows for reference. The user doesn't like the three
     columns as a whole (2026-11-03). Marigold's long personality entries wrap
@@ -523,6 +523,25 @@ existing workaround.
     `data/<id>.yaml`? a query param? something else? — and how it should
     interact with the existing `@media print` override, which already
     repurposes those same variables for black-on-white output.
+
+42. **Fill the official 5e sheet (Wizards of the Coast fillable PDF).** The
+    codex PDF is its own layout; some tables want the official form. The
+    official sheet has 336 AcroForm fields over 3 pages (page 1 named text
+    fields plus generically named proficiency checkboxes, page 2 appearance and
+    story, page 3 spell slots and spell lines with generic names), so a
+    character YAML can be poured into it. First done as a one-off script for
+    Hazel (2026-11-19, outside the repo); the feature would be a "Fill official
+    sheet" button per character. Open questions: the sheet's license and
+    whether to bundle it or have the user supply it, a new dependency
+    (`pypdf` or PyMuPDF) in the image, 2024 sheet support, and text that
+    overflows small fields (backstory, features).
+    Decided 2026-11-19: the user supplies the blank PDF (a gitignored file in
+    `data/`, mounted like the character files; the button stays hidden until it
+    exists), so nothing from Wizards ships in the repo or image. The screen
+    layout stays as is for now; matching it to the official page is a later
+    stage. Generalizing the Hazel script means removing its hardcoded spell
+    levels and hand-trimmed backstory (the sheet's backstory box holds about
+    1,000 characters at a readable size). Version not chosen yet.
 
 ## Unscoped ideas
 

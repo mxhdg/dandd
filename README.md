@@ -39,7 +39,7 @@ Nothing to configure: no setting, Host guard or data-file change, and existing `
 
 - **Session notes**: a free-text box under Conditions (screen only, up to 2,000 characters), saved in `state/<id>.yaml`.
 - **Add to Home Screen** on a phone: the sheet has a web manifest and d20 icon.
-- **PDF layout**: page 1 follows the official 5e sheet (three columns, smaller print, half-inch margins, no Conditions box), box titles stay with their contents, and a long sheet's details page follows the front page instead of starting a new one.
+- **PDF layout**: page 1 follows the official 5e sheet (three columns, smaller print, half-inch margins, Conditions print only when one is active), box titles stay with their contents, and a long sheet's details page follows the front page instead of starting a new one.
 - **`scripts/character.py`**: a one-line level-up ability prompt and corrected hints.
 
 #### Upgrading to 1.4.0

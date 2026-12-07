@@ -27,7 +27,7 @@
 {% if personality_over and not pdf %}
 <div class="personality-notice">
   {% for label, size in personality_over %}
-  <div>{{ label }} is {{ size }} characters; its box shows about {{ personality_max }}. Shorten it in your character file.</div>
+  <div>{{ label }} is {{ size }} characters; the printed box holds about {{ personality_max }}. Shorten it in your character file.</div>
   {% endfor %}
 </div>
 {% endif %}
@@ -130,19 +130,20 @@
         </div>
       </div>
 
-      <div class="boxed-section conditions-section">
+      {% set any_condition = c.exhaustion or (c.conditions.values()|select|list) %}
+      <div class="boxed-section conditions-section{% if not any_condition %} conditions-idle{% endif %}">
         <div class="section-title">Conditions</div>
         <div class="box">
           <div class="condition-chips">
             {% for cond in condition_keys %}
-            <span class="condition-item">
+            <span class="condition-item{% if not c.conditions[cond] %} condition-off{% endif %}">
               <label class="condition-chip">
                 <input type="checkbox" name="condition_{{ cond }}" {% if c.conditions[cond] %}checked{% endif %}>{{ cond|capitalize }}
               </label>{{ rules_link('conditions', cond) }}
             </span>
             {% endfor %}
           </div>
-          <div class="exhaustion">
+          <div class="exhaustion{% if not c.exhaustion %} exhaustion-off{% endif %}">
             <label><strong>Exhaustion</strong>
               <select name="exhaustion" class="narrow">
                 {% for lvl in range(exhaustion_effects|length + 1) %}

@@ -152,7 +152,7 @@ ul.plain { margin: 4px 0 4px 16px; padding: 0; font-size: var(--text-size); }
 .feat-block { break-inside: avoid; }
 
 .personality-notice { max-width: 8.5in; margin: 8px auto; padding: 6px 10px; border: 1.5px solid var(--red); background: #fff; font-size: var(--text-size); }
-.personality-box .box { height: calc(var(--text-size) * 12.5); overflow: hidden; }
+.personality-box .box { min-height: calc(var(--text-size) * 12.5); }
 /* 12.5 lines of --text-size: measured at 7 lines (178px) for 250 characters of
    ordinary prose in the 235px-wide right column, plus about one spare line.
    Below 800px the column is narrower (165px at 701px), so boxes grow instead. */
@@ -252,7 +252,7 @@ h1.charname.charname-sm { font-size: 20px; }
 .rules-link:hover { background: var(--ink); color: var(--paper); text-decoration: none; }
 
 @media (max-width: 799px) {
-  .personality-box .box { height: auto; overflow: visible; }
+  .personality-box .box { min-height: 0; }
 }
 
 @media (max-width: 700px) {
@@ -349,7 +349,7 @@ h1.charname.charname-sm { font-size: 20px; }
   .col:first-child { display: grid; grid-template-columns: 0.75in 1fr; column-gap: 6px; row-gap: 8px; align-items: start; }
   .col:first-child > * { grid-column: 2; }
   .col:first-child > .ability-row { grid-column: 1; grid-row: 1 / span 6; }
-  .conditions-section, .screen-only { display: none; }
+  .conditions-idle, .condition-off, .exhaustion-off, .screen-only { display: none; }
   h1.charname { font-size: 20px; margin-bottom: 6px; padding: 4px; }
   .ability-row { gap: 5px; }
   .ability-box { padding: 4px 2px 5px; }

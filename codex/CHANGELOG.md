@@ -14,11 +14,14 @@ change lives in `../codex_roadmap.md`.
 ## [1.6.0] - unreleased
 
 ### Changed
-- The four personality boxes (Traits, Ideals, Bonds, Flaws) are a fixed size
-  like the official sheet, holding about 250 characters each, so long text no
-  longer stretches the right column. On screen from 800px wide, in Ctrl+P and
-  in the PDF the text is clipped to the box; on narrower screens the boxes
-  grow. The sheet keeps the official three-column layout.
+- The four personality boxes (Traits, Ideals, Bonds, Flaws) are sized like
+  the official sheet, holding about 250 characters each. In Ctrl+P and in the
+  PDF the text is clipped to the box. On screen a box is never clipped (it
+  grows past that size if the text needs it, since fonts differ between
+  devices). The sheet keeps the official three-column layout.
+- Print and the PDF now show the Conditions box only when a condition or
+  exhaustion is active, listing just the active ones, so nothing active is
+  dropped from the page.
 - Long unbroken text (such as a web address) in a personality box now wraps
   inside the box instead of running past its border.
 - The PDF and Ctrl+P output now follow the official 5e sheet on page 1: the

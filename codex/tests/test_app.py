@@ -529,7 +529,7 @@ def test_personality_boxes_share_one_markup(client):
         assert f'<div class="value">{personality[field]}</div>' in page
 
 
-def test_personality_boxes_are_fixed_size_except_on_phone():
+def test_personality_boxes_never_clip_on_screen_but_print_fixed():
     css = (
         Path(app_module.__file__).parent / "static/css/character_sheet.css"
     ).read_text()
@@ -538,8 +538,8 @@ def test_personality_boxes_are_fixed_size_except_on_phone():
     print_block = css[css.index("@media print") :]
     rule = ".personality-box .box {"
     fixed = base[base.index(rule) :].split("}")[0]
-    assert "height:" in fixed and "overflow: hidden" in fixed
-    assert "height: auto" in phone[phone.index(rule) :].split("}")[0]
+    assert "min-height:" in fixed and "overflow: hidden" not in fixed
+    assert "min-height: 0" in phone[phone.index(rule) :].split("}")[0]
     printed = print_block[print_block.index(rule) :].split("}")[0]
     assert "height:" in printed and "height: auto" not in printed
 
@@ -551,7 +551,7 @@ def test_print_layout_follows_the_official_sheet():
     for expected in (
         "--text-size: 9pt",
         "margin: 0.5in",
-        ".conditions-section, .screen-only { display: none; }",
+        ".conditions-idle, .condition-off, .exhaustion-off, .screen-only",
         "minmax(0, 1.45fr) minmax(0, 1fr) minmax(0, 1.1fr)",
         "table.attack-table th:nth-child(5)",
         "tr.atk-notes { display: table-row; }",
@@ -923,3 +923,19 @@ def test_bundled_rules_files_are_complete_and_carry_the_credit():
             for entry in bundle["entries"]:
                 assert entry["slug"] == srd_lookup.slugify(entry["name"]), entry["name"]
                 assert entry["text"].strip(), entry["name"]
+
+
+def test_conditions_box_is_marked_idle_only_when_nothing_is_active(client):
+    page = client.get("/characters/sample_character").data.decode()
+    assert "conditions-idle" in page
+    client.post(
+        "/characters/sample_character/update",
+        data={"condition_poisoned": "on"},
+    )
+    page = client.get("/characters/sample_character").data.decode()
+    assert "conditions-idle" not in page
+    assert page.count("condition-off") == page.count("condition-item") - 1
+    client.post("/characters/sample_character/update", data={"exhaustion": "2"})
+    page = client.get("/characters/sample_character").data.decode()
+    assert "conditions-idle" not in page
+    assert "exhaustion-off" not in page
