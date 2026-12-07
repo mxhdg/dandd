@@ -27,3 +27,8 @@ input[type="checkbox"]:checked { background: var(--ink); }
    (Marigold's Features & Traits) no longer sits alone on a mostly empty page.
    Spellcasting still starts its own page. */
 .sheet-page-first { break-after: auto; page-break-after: auto; }
+
+/* A box in the middle column that doesn't fit the page's remainder moves
+   whole to the next page. Without this WeasyPrint split Equipment and
+   dropped the rest of its list when Conditions made the column taller. */
+.col .box { break-inside: avoid; page-break-inside: avoid; }

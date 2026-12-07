@@ -344,8 +344,10 @@ h1.charname.charname-sm { font-size: 20px; }
      as on screen at a smaller type size, with abilities in a strip beside
      the saves and skills. Features & Traits sits below and flows onward. */
   .columns-3 { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr) minmax(0, 1.1fr); gap: 8px; }
-  .death-saves { gap: 8px; }
+  .death-saves { flex-wrap: wrap; gap: 2px 8px; }
   .death-saves span { white-space: nowrap; }
+  /* Typed values print as plain text, not as input boxes or a dropdown. */
+  input[type="number"], select { border: 0; background: transparent; appearance: none; -moz-appearance: textfield; }
   .col:first-child { display: grid; grid-template-columns: 0.75in 1fr; column-gap: 6px; row-gap: 8px; align-items: start; }
   .col:first-child > * { grid-column: 2; }
   .col:first-child > .ability-row { grid-column: 1; grid-row: 1 / span 6; }

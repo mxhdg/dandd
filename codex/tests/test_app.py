@@ -550,6 +550,8 @@ def test_print_layout_follows_the_official_sheet():
     print_block = css[css.index("@media print") :]
     for expected in (
         "--text-size: 9pt",
+        'input[type="number"], select { border: 0;',
+        ".death-saves { flex-wrap: wrap;",
         "margin: 0.5in",
         ".conditions-idle, .condition-off, .exhaustion-off, .screen-only",
         "minmax(0, 1.45fr) minmax(0, 1fr) minmax(0, 1.1fr)",
@@ -939,3 +941,9 @@ def test_conditions_box_is_marked_idle_only_when_nothing_is_active(client):
     page = client.get("/characters/sample_character").data.decode()
     assert "conditions-idle" not in page
     assert "exhaustion-off" not in page
+
+
+def test_pdf_css_keeps_column_boxes_whole():
+    root = Path(app_module.__file__).parent / "static/css"
+    pdf_css = (root / "pdf.css").read_text()
+    assert ".col .box { break-inside: avoid; page-break-inside: avoid; }" in pdf_css

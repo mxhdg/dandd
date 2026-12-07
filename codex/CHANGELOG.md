@@ -22,6 +22,11 @@ change lives in `../codex_roadmap.md`.
 - Print and the PDF now show the Conditions box only when a condition or
   exhaustion is active, listing just the active ones, so nothing active is
   dropped from the page.
+- Ctrl+P from a browser now prints typed values (hit dice used, exhaustion
+  level, coins) as plain text instead of input boxes or a dropdown, and the
+  death-save boxes wrap instead of running past the column edge.
+- Fixed the PDF dropping most of the Equipment list when active Conditions
+  made the middle column taller: the box now moves whole to the next page.
 - Long unbroken text (such as a web address) in a personality box now wraps
   inside the box instead of running past its border.
 - The PDF and Ctrl+P output now follow the official 5e sheet on page 1: the
