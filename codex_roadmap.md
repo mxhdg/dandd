@@ -435,6 +435,29 @@ the monster viewer does not.
 12. **Initiative tracker** tied to the party overview. Juggling initiative
     order on paper is one of the most common things to fumble at the table,
     but like the party overview, the payoff scales with party size.
+41. **DONE (1.6.0). Rethink the three-column layout.** Shipped differently: the
+    official-style three columns stay and the four personality boxes became a
+    fixed size in print and the PDF (on screen they grow, since a fixed height clipped text on the maintainer's browser; 250 characters, `PERSONALITY_MAX` in `character_schema.py`) with a
+    screen-only over-limit notice and a limit in `scripts/character.py`; the user
+    trims their own character files. The PDF and Ctrl+P output also moved from a
+    two-column flow to the official sheet's three-column page 1 (9pt, half-inch
+    margins; Conditions print only when one is active). Ctrl+P in Chromium was
+    checked on Hazel and Marigold in rc3 (typed values print as text, death
+    saves wrap). Still to do: Features & Traits sits below the
+    columns, not in column 3 as on the official sheet, because a grid cell can't
+    split across pages for long lists. The original idea follows for reference. The user doesn't like the three
+    columns as a whole (2026-11-03). Marigold's long personality entries wrap
+    into a tall thin strip in the third column; 1.5.1 already moved Features &
+    Traits out to a full-width box. Direction to explore: no third column;
+    abilities/skills on the left, vitals/combat/attacks/equipment on the right,
+    then full-width boxes below (the four personality boxes as a 2x2, then
+    Features & Traits). Needs a design pass with mockups before building, and
+    the user's say on where each box should go. When building, check Marigold,
+    Hazel and Elowen on screen, phone (box order; the phone column order is set
+    in the max-width 700px block), Ctrl+P and the PDF, and revisit the PDF's
+    `column-fill: balance` rule, which exists only because the personality
+    boxes were the last thing in the columns, and `_vitals.html`'s placement
+    (first in the columns for the PDF). Item 17's density work overlaps.
 13. **Character switcher** on the sheet page itself (dropdown or tab strip)
     instead of going back to the list. Useful once more than one or two
     characters are in the app.
@@ -502,6 +525,25 @@ existing workaround.
     interact with the existing `@media print` override, which already
     repurposes those same variables for black-on-white output.
 
+42. **Fill the official 5e sheet (Wizards of the Coast fillable PDF).** The
+    codex PDF is its own layout; some tables want the official form. The
+    official sheet has 336 AcroForm fields over 3 pages (page 1 named text
+    fields plus generically named proficiency checkboxes, page 2 appearance and
+    story, page 3 spell slots and spell lines with generic names), so a
+    character YAML can be poured into it. First done as a one-off script for
+    Hazel (2026-11-19, outside the repo); the feature would be a "Fill official
+    sheet" button per character. Open questions: the sheet's license and
+    whether to bundle it or have the user supply it, a new dependency
+    (`pypdf` or PyMuPDF) in the image, 2024 sheet support, and text that
+    overflows small fields (backstory, features).
+    Decided 2026-11-19: the user supplies the blank PDF (a gitignored file in
+    `data/`, mounted like the character files; the button stays hidden until it
+    exists), so nothing from Wizards ships in the repo or image. The screen
+    layout stays as is for now; matching it to the official page is a later
+    stage. Generalizing the Hazel script means removing its hardcoded spell
+    levels and hand-trimmed backstory (the sheet's backstory box holds about
+    1,000 characters at a readable size). Version not chosen yet.
+
 ## Unscoped ideas
 
 Parked here because there's not enough shape yet to slot into a version
@@ -526,6 +568,13 @@ group above.
   subclasses); `_parse_names` could use it for spell lists too, then the tip
   and the README line can say "part of a name" again. Found in the 1.5.0-rc4
   prompt audit.
+- **Literal px font sizes outside the sheet.** Running text should use
+  `--text-size` (12pt), but `static/css/guide.css` sets the guide's `.note` to
+  14px (and `h2` to 15px) and `base.css` sets the footer to 12px; the sheet's
+  buttons and chips are 11 to 13px. `--text-size` is only defined in
+  `character_sheet.css`, so the guide would need it too, and 14px to 12pt makes
+  the note text visibly bigger. Found in the 1.5.0 code-standards review;
+  undecided.
 - **Repo housekeeping from the 1.4.0 security review.** Make `check`,
   `docker-smoke-test`, `check-version-bump` and `CodeQL` required status
   checks on the `main` ruleset (it already requires PRs and blocks force-push
