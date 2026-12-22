@@ -136,6 +136,7 @@ table.attack-table th, table.attack-table td {
   border: 1px solid var(--ink); padding: 2px 5px; text-align: left;
 }
 table.attack-table th { background: #eadfc4; }
+table.attack-table tr.atk-notes { display: none; }
 
 .combat-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; text-align: center; }
 .combat-grid .field .value { font-size: 18px; }
@@ -150,7 +151,12 @@ ul.plain { margin: 4px 0 4px 16px; padding: 0; font-size: var(--text-size); }
 .features-box .box { column-count: 2; column-gap: 0.25in; }
 .feat-block { break-inside: avoid; }
 
-.personality-box .value { font-size: var(--text-size); font-weight: normal; }
+.personality-notice { max-width: 8.5in; margin: 8px auto; padding: 6px 10px; border: 1.5px solid var(--red); background: #fff; font-size: var(--text-size); }
+.personality-box .box { min-height: calc(var(--text-size) * 12.5); }
+/* 12.5 lines of --text-size: measured at 7 lines (178px) for 250 characters of
+   ordinary prose in the 235px-wide right column, plus about one spare line.
+   Below 800px the column is narrower (165px at 701px), so boxes grow instead. */
+.personality-box .value { font-size: var(--text-size); font-weight: normal; overflow-wrap: anywhere; }
 
 .small-note { font-size: var(--text-size); color: #555; font-style: italic; }
 
@@ -245,6 +251,10 @@ h1.charname.charname-sm { font-size: 20px; }
 }
 .rules-link:hover { background: var(--ink); color: var(--paper); text-decoration: none; }
 
+@media (max-width: 799px) {
+  .personality-box .box { min-height: 0; }
+}
+
 @media (max-width: 700px) {
   .rules-link { min-width: 22px; margin-left: 6px; font-size: 12px; line-height: 20px; border-radius: 11px; }
   .save-btn, .back-link, .pdf-link { top: 6px; font-size: 11px; padding: 6px 10px; }
@@ -289,11 +299,26 @@ h1.charname.charname-sm { font-size: 20px; }
    overrides loses the cascade regardless of the @media condition. */
 @media print {
   .rules-link { display: none; }
+  /* Print/PDF personality column is about 2.3in wide: 250 characters take 6 lines, so 7 whole lines fit them. */
+  .personality-box .box { line-height: 1.2; height: calc(var(--text-size) * 1.2 * 7 + 22px); overflow: hidden; }
+  .currency-row { gap: 2px; flex-wrap: nowrap; justify-content: space-between; }
+  .currency-row .nowrap { display: flex; flex-direction: column; align-items: center; }
+  input[type="number"].narrow { width: 30px; }
+  /* The columns are too narrow for a fifth attack column: print hides the
+     Notes column and shows each attack's notes as a full-width row under it. */
+  table.attack-table th:nth-child(5), table.attack-table td:nth-child(5) { display: none; }
+  table.attack-table tr.atk-notes { display: table-row; }
+  table.attack-table { font-size: 8pt; }
+  table.attack-table th, table.attack-table td { padding: 2px 3px; }
+  table.attack-table td { overflow-wrap: anywhere; }
+  .table-wrap { overflow: hidden; }
+  .col ul.plain { font-size: 8pt; margin: 2px 0 2px 14px; }
   @page {
     size: letter;
-    margin: 1in 0.5in;
+    margin: 0.5in;
   }
   :root {
+    --text-size: 9pt;
     --red: #000;
     --parchment: #fff;
     --paper: #fff;
@@ -312,20 +337,25 @@ h1.charname.charname-sm { font-size: 20px; }
     break-inside: avoid;
     page-break-inside: avoid;
   }
-  .save-btn, .back-link, .pdf-link, .page-footer, .rest-buttons, .rest-section, .notes-section { display: none; }
+  .save-btn, .back-link, .pdf-link, .page-footer, .rest-buttons, .rest-section, .notes-section, .personality-notice { display: none; }
   .section-title { background: none; color: var(--ink); border: 1.5px solid var(--ink); }
   table.attack-table th { background: none; }
-  /* Two balanced text columns that fragment across pages (a CSS grid or flex
-     column can't), with each .col flattened so its boxed sections flow in
-     source order: abilities/skills, then combat, then personality/features. */
-  .columns-3 { display: block; column-count: 2; column-gap: 0.25in; }
-  .col { display: contents; }
-  .col > * { margin-bottom: 10px; }
+  /* Print and PDF follow the official sheet: page 1 is the same three columns
+     as on screen at a smaller type size, with abilities in a strip beside
+     the saves and skills. Features & Traits sits below and flows onward. */
+  .columns-3 { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr) minmax(0, 1.1fr); gap: 8px; }
+  .death-saves { flex-wrap: wrap; gap: 2px 8px; }
+  .death-saves span { white-space: nowrap; }
+  /* Typed values print as plain text, not as input boxes or a dropdown. */
+  input[type="number"], select { border: 0; background: transparent; appearance: none; -moz-appearance: textfield; }
+  .col:first-child { display: grid; grid-template-columns: 0.75in 1fr; column-gap: 6px; row-gap: 8px; align-items: start; }
+  .col:first-child > * { grid-column: 2; }
+  .col:first-child > .ability-row { grid-column: 1; grid-row: 1 / span 6; }
+  .conditions-idle, .condition-off, .exhaustion-off, .screen-only { display: none; }
+  h1.charname { font-size: 20px; margin-bottom: 6px; padding: 4px; }
+  .ability-row { gap: 5px; }
+  .ability-box { padding: 4px 2px 5px; }
+  .ability-box .ab-name { font-size: 7px; letter-spacing: 0; }
+  .save-row, .skill-row { padding: 1px 0; }
   .boxed-section:has(.feat-block) { break-inside: auto; page-break-inside: auto; }
-  .ability-row {
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-  .ability-box { flex: 0 0 30%; }
 }
