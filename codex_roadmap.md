@@ -314,6 +314,12 @@ version) is waiting on upstream.
       ncurses, systemd/udev, libacl1, perl-base). All need mount/namespace
       privileges the non-root, cap-dropped container doesn't have. Re-scan
       after each base-image digest bump (Dependabot) and re-check then.
+      Re-checked 2026-12-22 (run 50941067322, Debian 13.8, Python 3.15 base,
+      Trivy 0.70.0): 56 HIGH, 0 CRITICAL, all Debian; the Python packages scan
+      clean. Additions since rc2: sqlite (6 CVEs), dpkg, and more expat CVEs;
+      still no fixed versions (status `affected` or `fix_deferred`). Still
+      nothing to do; the first weekly run after this is the real test of the
+      blocking CRITICAL gate.
     - **Trivy is 5 minor versions behind** (0.70.0 vs 0.75.0 available). The
       version comes from the pinned `trivy-action` default, so it moves when
       Dependabot bumps the action; no manual change needed.
